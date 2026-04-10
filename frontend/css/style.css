@@ -1,0 +1,174 @@
+:root {
+    --bg-base: #0a0a0c;
+    --bg-panel: #131418;
+    --bg-accent: #1e2025;
+    
+    --text-main: #dfdfe6;
+    --text-muted: #888a91;
+    --border-color: #2b2c31;
+    
+    --color-up: #00c853;
+    --color-down: #ff5252;
+    --color-brand: #2962ff;
+    
+    --risk-very-low: #00c853;
+    --risk-low: #69f0ae;
+    --risk-moderate: #ffd740;
+    --risk-elevated: #ff9100;
+    --risk-high: #ff5252;
+    --risk-extreme: #d50000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.dark-theme {
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* TOP NAV */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 50px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.logo span { color: var(--color-brand); }
+
+.status-indicator {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.dot.live {
+    width: 8px; height: 8px; background: var(--color-up);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-up);
+}
+
+.regime-badge {
+    background: rgba(0,200,83,0.1);
+    color: var(--color-up);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* GRID LAYOUT */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 340px;
+    grid-template-rows: 1fr 180px;
+    gap: 8px;
+    padding: 8px;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.left-panel { grid-column: 1; grid-row: 1 / span 2; }
+.center-panel { grid-column: 2; grid-row: 1; }
+.right-panel { grid-column: 3; grid-row: 1 / span 2; }
+.bottom-panel { grid-column: 2; grid-row: 2; }
+
+.panel-header {
+    background: var(--bg-accent);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* WATCHLIST */
+.watchlist { flex-grow: 1; overflow-y: auto; }
+.watch-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.watch-item:hover, .watch-item.active { background: var(--bg-accent); }
+.watch-item .sym { font-weight: 600; font-size: 0.95rem; }
+.watch-item .price { font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; display: flex; justify-content: space-between;}
+.watch-item .change.up { color: var(--color-up); }
+.watch-item .change.down { color: var(--color-down); }
+.risk-badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 0.75rem; margin-top: 6px; font-weight: 500; }
+.risk-badge.low { background: rgba(105,240,174,0.1); color: var(--risk-low); }
+
+/* CHART */
+.chart-container { flex-grow: 1; position: relative; }
+.chart-controls button {
+    background: transparent; border: 1px solid var(--border-color);
+    color: var(--text-muted); padding: 4px 10px; border-radius: 4px;
+    font-size: 0.8rem; cursor: pointer;
+}
+.chart-controls button.active { background: var(--color-brand); color: #fff; border-color: var(--color-brand); }
+
+/* RIGHT PANEL (INSIGHTS) */
+.insight-box {
+    padding: 15px; border-bottom: 1px solid var(--border-color);
+}
+.box-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 15px;}
+
+.gauge-container { height: 120px; display: flex; justify-content: center; position: relative;}
+.gauge-container svg { position: absolute; top: 0;}
+.risk-value { text-align: center; font-size: 2rem; font-weight: 700; margin-top: -20px; z-index: 10; position:relative;}
+.risk-value span { color: var(--text-main); }
+.level-text { font-size: 0.9rem; letter-spacing: 1px; font-weight: 600; margin-top: 2px; }
+.level-text.elevated { color: var(--risk-elevated); }
+
+.signal-row { display: flex; justify-content: space-between; align-items: center; }
+.signal-badge { background: var(--color-up); padding: 8px 24px; border-radius: 4px; font-weight: 700; font-size: 1.1rem; }
+.conf-text { font-family: 'JetBrains Mono'; font-size: 0.9rem; }
+
+.shap-list { list-style: none; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px;}
+.shap-list li { display: flex; justify-content: space-between; align-items: flex-start; background: var(--bg-accent); padding: 8px; border-radius: 4px;}
+.shap-list li .impact { font-family: 'JetBrains Mono'; font-weight: 600; }
+.shap-list li .impact.pos { color: var(--color-up); }
+.shap-list li .impact.neg { color: var(--color-down); }
+
+.metric-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border-color); }
+.metric-row span:last-child { font-family: 'JetBrains Mono'; font-weight: 600; }
+
+/* ALERTS */
+.alert-log { padding: 10px; flex-grow: 1; overflow-y: auto; font-family: 'JetBrains Mono'; font-size: 0.85rem; }
+.log-row { padding: 6px 10px; margin-bottom: 4px; border-radius: 4px; display: flex; gap: 15px; }
+.log-row.info { background: rgba(255,255,255,0.02); color: var(--text-muted); border-left: 2px solid var(--color-brand); }
+.log-row.info span { color: var(--color-brand); }
+.log-row.warning { background: rgba(255,145,0,0.1); color: var(--risk-elevated); border-left: 2px solid var(--risk-elevated); }
+.log-row.critical { background: rgba(213,0,0,0.1); color: var(--risk-extreme); border-left: 2px solid var(--risk-extreme); font-weight: bold;}

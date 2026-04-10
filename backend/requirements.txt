@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+websockets
+yfinance
+pandas
+numpy==1.26.4
+scipy
+ta
+tensorflow
+shap
+hmmlearn
+scikit-learn
+pydantic
+dearpygui
+google-genai

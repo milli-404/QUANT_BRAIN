@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quant Brain | Risk Engine Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="dashboard-container">
+        <!-- TOP NAV -->
+        <header class="top-nav">
+            <div class="logo">QUANT<span>BRAIN</span></div>
+            <div class="status-indicator">
+                <span class="dot live"></span> System Live | WebSocket Connected
+            </div>
+            <div class="regime-badge" id="regimeBadge">BULL REGIME</div>
+        </header>
+
+        <!-- MAIN GRID -->
+        <main class="grid-layout">
+            <!-- LEFT PANEL: Market Watch -->
+            <aside class="panel left-panel">
+                <div class="panel-header">Market Watch</div>
+                <div class="watchlist" id="watchlist">
+                    <div class="watch-item active" data-symbol="RELIANCE.NS">
+                        <div class="sym">RELIANCE.NS</div>
+                        <div class="price">₹2,954.20 <span class="change up">+1.2%</span></div>
+                        <div class="risk-badge low" id="card-risk-rel">Risk: 24</div>
+                    </div>
+                    <div class="watch-item" data-symbol="BTC-USD">
+                        <div class="sym">BTC-USD</div>
+                        <div class="price">$65,320.10 <span class="change down">-0.5%</span></div>
+                        <div class="risk-badge elev" id="card-risk-btc">Risk: 42</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL: Chart -->
+            <section class="panel center-panel">
+                <div class="panel-header chart-header">
+                    <span id="chartTitle">RELIANCE.NS - 1D</span>
+                    <div class="chart-controls">
+                        <button class="active">Price</button>
+                        <button>Attention α</button>
+                    </div>
+                </div>
+                <div id="tvchart" class="chart-container"></div>
+            </section>
+
+            <!-- RIGHT PANEL: AI Insights -->
+            <aside class="panel right-panel">
+                <div class="panel-header">AI Risk & Insights</div>
+                
+                <div class="insight-box">
+                    <div class="box-title">Master Risk Score</div>
+                    <div id="riskGauge" class="gauge-container"></div>
+                    <div class="risk-value">
+                        <span id="riskScoreVal">42</span><span style="font-size:1rem;color:var(--text-muted)">/100</span>
+                        <div id="riskLevelText" class="level-text elevated">ELEVATED</div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="box-title">Model Signal</div>
+                    <div class="signal-row">
+                        <div class="signal-badge" id="signalBadge">BUY</div>
+                        <div class="conf-text">Conf: <span id="confVal">85%</span></div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="box-title">SHAP Explainer (Top Factors)</div>
+                    <ul class="shap-list" id="shapList">
+                        <li><span>RSI at <span class="val">28</span> - oversold</span> <span class="impact pos">+0.12</span></li>
+                        <li><span>Unusual volume spike</span> <span class="impact neg">-0.05</span></li>
+                        <li><span>Trending market (H=0.62)</span> <span class="impact pos">+0.08</span></li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <div class="box-title">Risk Metrics</div>
+                    <div class="metric-row"><span>CVaR (95%)</span> <span id="cvarVal">-4.2%</span></div>
+                    <div class="metric-row"><span>Position Size (Kelly)</span> <span id="kellyVal">15.0%</span></div>
+                </div>
+            </aside>
+
+            <!-- BOTTOM PANEL: Alerts -->
+            <footer class="panel bottom-panel">
+                <div class="panel-header">System Alerts Log</div>
+                <div class="alert-log" id="alertLog">
+                    <div class="log-row info"><span>10:45:00</span> SYSTEM INITIALIZED - Connecting to data streams.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TATAMOTORS.NS"}}}
+$TATAMOTORS.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+
+1 Failed download:
+['TATAMOTORS.NS']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+No data returned for TATAMOTORS.NS
+
+[1m=================================================================[0m
+[1m  QuantBrain — Layer 2 Data Processing Engine Diagnostic[0m
+[1m  Total instruments in config: 51[0m
+[1m  Testing 1 representative ticker per sector (8 tickers)[0m
+[1m=================================================================[0m
+
+[1m[1] DATA ACQUISITION — checking all 51 tickers[0m
+Traceback (most recent call last):
+  File "c:\Users\harsh\Downloads\QuantBrain_AI_Risk_System\test_layer2.py", line 62, in <module>
+    warn(f"{ticker}: empty response"); results["skip"] += 1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\harsh\Downloads\QuantBrain_AI_Risk_System\test_layer2.py", line 27, in warn
+    def warn(msg): print(f"  {YELLOW}\u26a0{RESET}  {msg}")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 7: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\harsh\Downloads\QuantBrain_AI_Risk_System\test_layer2.py", line 66, in <module>
+    fail(f"{ticker}: {e}"); results["fail"] += 1
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\harsh\Downloads\QuantBrain_AI_Risk_System\test_layer2.py", line 26, in fail
+    def fail(msg): print(f"  {RED}\u2718{RESET}  {msg}")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2718' in position 7: character maps to <undefined>

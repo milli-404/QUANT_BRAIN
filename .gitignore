@@ -1,0 +1,22 @@
+# Environments
+venv/
+env/
+.venv/
+risk_env/
+
+# Caches
+__pycache__/
+*.pyc
+.DS_Store
+
+# Data & Models
+data/
+models/*.h5
+models/*.pt
+models/*.safetensors
+
+# Logs
+logs/
+
+# Secrets
+.env
