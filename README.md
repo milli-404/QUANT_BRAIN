@@ -9,26 +9,26 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    QuantBrain AI Risk System                     │
+│                    QuantBrain AI Risk System                    │
 ├──────────┬──────────────┬───────────────┬───────────────────────┤
 │ Layer 1  │   Layer 2    │    Layer 3    │       Layer 4         │
 │ Data     │   Processing │    Features   │ CNN-LSTM-Attention    │
 │ Ingestion│   Pipeline   │    (59-dim)   │ Multi-Task Model      │
 ├──────────┴──────────────┴───────────────┴───────────────────────┤
 │ Layer 5: Risk Engine │ Layer 6: Signals │ Layer 7: Simulation   │
-│ 6-Component Master   │ AI + Technical   │ GBM, Student-t, HMM  │
+│ 6-Component Master   │ AI + Technical   │ GBM, Student-t, HMM   │
 │ Risk Score (0-100)   │ Signal Fusion    │ Monte Carlo (10K)     │
-├──────────────────────┴─────────────────┴───────────────────────┤
-│ Layer 8: Contagion Network │ Layer 9: Explainability (SHAP)    │
-├────────────────────────────┴───────────────────────────────────┤
-│ Layer 10: Gemini LLM Commentary │ Layer 11: Dear PyGui UI      │
-└─────────────────────────────────┴─────────────────────────────┘
+├──────────────────────┴─────────────────┴────────────────────────┤
+│ Layer 8: Contagion Network │ Layer 9: Explainability (SHAP)     │
+├────────────────────────────┴────────────────────────────────────┤
+│ Layer 10: Gemini LLM Commentary │ Layer 11: Dear PyGui UI       │
+└─────────────────────────────────┴───────────────────────────────┘
 ```
 
 ## Universe Coverage
 
 | Sector | Instruments | Market |
-|--------|------------|--------|
+|:---|:---|:---|
 | Financial Services | HDFCBANK, ICICIBANK, SBIN, KOTAKBANK, AXISBANK, BAJFINANCE, CHOLAFIN | NSE India |
 | Oil & Gas | RELIANCE, ONGC, IOC, BPCL, GAIL, PETRONET, IGL | NSE India |
 | Information Tech | TCS, INFY, WIPRO, HCLTECH, TECHM, LTIM, PERSISTENT | NSE India |
