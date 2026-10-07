@@ -18,7 +18,7 @@
 │ Layer 5: Risk Engine │ Layer 6: Signals │ Layer 7: Simulation   │
 │ 6-Component Master   │ AI + Technical   │ GBM, Student-t, HMM   │
 │ Risk Score (0-100)   │ Signal Fusion    │ Monte Carlo (10K)     │
-├──────────────────────┴─────────────────┴────────────────────────┤
+├──────────────────────┴──────────────────┴───────────────────────┤
 │ Layer 8: Contagion Network │ Layer 9: Explainability (SHAP)     │
 ├────────────────────────────┴────────────────────────────────────┤
 │ Layer 10: Gemini LLM Commentary │ Layer 11: Dear PyGui UI       │
